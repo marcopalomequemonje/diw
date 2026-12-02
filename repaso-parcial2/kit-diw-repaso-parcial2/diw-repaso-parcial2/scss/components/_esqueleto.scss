@@ -21,16 +21,41 @@
 .plaza {
   min-height: 100dvh;
   // ✍️ 1 · Escribe aquí el grid y el mapa del móvil, y debajo la media query con el mapa de dos columnas
+
+  display: grid;
+  grid-template-areas: 
+    "cabecera"
+    "lateral"
+    "principal"
+    "pie";
+
+  @media (min-width: $bp-md){
+    grid-template-areas: 
+      "cabecera    cabecera"
+      "principal   lateral"
+      "pie         pie";
+
+    grid-template-columns: 1fr 18rem;
+  }
 }
 
 .principal {
   padding: $space-md;
   // ✍️ 1 · su grid-area
+  grid-area: principal;
 }
 
 .lateral {
   padding: $space-md;
   // ✍️ 1 · su grid-area
+  grid-area: lateral;
 }
 
 // ✍️ 1 · y la grid-area de .cabecera y de .pie (aquí mismo: una regla para cada uno)
+.cabecera {
+  grid-area: cabecera;
+}
+
+.pie {
+  grid-area: pie;
+}
